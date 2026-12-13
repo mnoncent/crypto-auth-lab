@@ -1,0 +1,26 @@
+{
+  "name": "crypto-auth-lab",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+"scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mnoncent/crypto-auth-lab.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/mnoncent/crypto-auth-lab/issues"
+  },
+  "homepage": "https://github.com/mnoncent/crypto-auth-lab#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

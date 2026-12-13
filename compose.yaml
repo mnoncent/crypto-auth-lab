@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    container_name: crypto-auth-lab
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
