@@ -80,3 +80,31 @@ pre {
 #resultat {
     color: #4ade80;
 }
+
+.laboratoire {
+    border: 1px solid #b45309;
+}
+
+.laboratoire h2 {
+    color: #fbbf24;
+}
+
+.boutons-attaques {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(200px, 1fr)
+    );
+    gap: 12px;
+}
+
+.boutons-attaques button {
+    background: #b45309;
+}
+
+.boutons-attaques button:hover {
+    background: #92400e;
+}
+
+#resultatAttaque {
+    color: #fbbf24;
+}

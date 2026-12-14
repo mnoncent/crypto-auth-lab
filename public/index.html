@@ -1,69 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>CryptoAuth Lab</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
 
     <script src="client.js" defer></script>
-</head>
+  </head>
 
-<body>
-
+  <body>
     <header>
-        <h1>CryptoAuth Lab</h1>
-        <p>Authentification par cryptographie asymétrique</p>
+      <h1>CryptoAuth Lab</h1>
+      <p>Authentification par cryptographie asymétrique</p>
     </header>
 
     <main>
+      <section>
+        <h2>1. Inscription</h2>
 
-        <section>
-            <h2>1. Inscription</h2>
+        <label for="utilisateur">Identifiant</label>
 
-            <label for="utilisateur">Identifiant</label>
+        <input id="utilisateur" type="text" placeholder="Votre identifiant" />
 
-            <input
-                id="utilisateur"
-                type="text"
-                placeholder="Votre identifiant"
-            >
+        <button onclick="inscription()">Générer les clés et s'inscrire</button>
 
-            <button onclick="inscription()">
-                Générer les clés et s'inscrire
-            </button>
+        <h3>Clé publique</h3>
+        <pre id="clePublique">Non générée</pre>
 
-            <h3>Clé publique</h3>
-            <pre id="clePublique">Non générée</pre>
+        <h3>Clé privée</h3>
+        <pre id="clePrivee">Non générée</pre>
+      </section>
 
-            <h3>Clé privée</h3>
-            <pre id="clePrivee">Non générée</pre>
-        </section>
+      <section>
+        <h2>2. Authentification</h2>
 
-        <section>
-            <h2>2. Authentification</h2>
+        <button onclick="connexion()">S'authentifier</button>
 
-            <button onclick="connexion()">
-                S'authentifier
-            </button>
+        <h3>Challenge du serveur</h3>
+        <pre id="challenge">Aucun challenge</pre>
 
-            <h3>Challenge du serveur</h3>
-            <pre id="challenge">Aucun challenge</pre>
+        <h3>Signature numérique</h3>
+        <pre id="signature">Aucune signature</pre>
+      </section>
 
-            <h3>Signature numérique</h3>
-            <pre id="signature">Aucune signature</pre>
-        </section>
+      <section>
+        <h2>3. Résultat</h2>
+        <pre id="resultat">En attente</pre>
+      </section>
 
-        <section>
-            <h2>3. Résultat</h2>
-            <pre id="resultat">En attente</pre>
-        </section>
+      <section class="laboratoire">
+        <h2>4. Laboratoire de sécurité</h2>
 
+        <p>
+          Expérimentez différentes manipulations afin d'évaluer la sécurité du
+          protocole.
+        </p>
+
+        <div class="boutons-attaques">
+          <button onclick="testerSignatureModifiee()">
+            Modifier la signature
+          </button>
+
+          <button onclick="testerChallengeModifie()">
+            Modifier le challenge
+          </button>
+
+          <button onclick="testerMauvaiseCle()">
+            Utiliser une autre clé privée
+          </button>
+
+          <button onclick="testerRejeu()">Rejouer l'authentification</button>
+        </div>
+
+        <h3>Résultat de l'expérimentation</h3>
+
+        <pre id="resultatAttaque">En attente</pre>
+      </section>
     </main>
-
-</body>
+  </body>
 </html>
