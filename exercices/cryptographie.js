@@ -1,62 +1,42 @@
 const crypto = require("node:crypto");
 
+// EXERCICE 2 : Signature numérique avec ECDSA
 
-// Generation de la paire de cle
+/**
+ * Génère une paire de clés asymétriques.
+ *
+ * Algorithme : EC
+ * Courbe : prime256v1
+ * Format public : SPKI / PEM
+ * Format privé : PKCS8 / PEM
+ *
+ * @returns {{publicKey: string, privateKey: string}}
+ */
 function genererCles() {
-    /* 
-    generateKeyPairSync() :Generation de la paire de cle asymetrique
-    ec : Cryptographie sur les courbes elliptiques
-    prime256v1 : Courbe elliptique P-256
-    spki : Format de représentation de la clé publique
-    pkcs8 : Format de représentation de la clé privée
-    pem	: Représentation textuelle des clés
-
-    */
-    return crypto.generateKeyPairSync("ec", {
-        namedCurve: "prime256v1",
-
-        publicKeyEncoding: {
-            type: "spki",
-            format: "pem"
-        },
-
-        privateKeyEncoding: {
-            type: "pkcs8",
-            format: "pem"
-        }
-    });
+    // TODO 1
+    throw new Error("Fonction à compléter");
 }
 
-// Signature du message avec la cle privee
+/**
+ * Signe un message avec une clé privée.
+ *
+ * Hachage : SHA-256
+ * Encodage ECDSA : ieee-p1363
+ * Résultat : Base64
+ */
 function signer(message, clePrivee) {
-    /** 
-     * sha256 : Fonction de hachage cryptographique
-     * crypto.sign() : Génère une signature numérique
-     * ieee-p1363 : Format de signature compatible avec l'utilisation de Web Crypto API
-     * base64 :	Encode les données binaires sous forme de texte
-     */
-    return crypto.sign(
-        "sha256",
-        Buffer.from(message),
-        {
-            key: clePrivee,
-            dsaEncoding: "ieee-p1363"
-        }
-    ).toString("base64");
+    // TODO 2
+    throw new Error("Fonction à compléter");
 }
 
-//Verifier la signature
+/**
+ * Vérifie une signature numérique.
+ *
+ * @returns {boolean}
+ */
 function verifier(message, signature, clePublique) {
-    // crypto.verify() : Vérifie une signature numérique
-    return crypto.verify(
-        "sha256",
-        Buffer.from(message),
-        {
-            key: clePublique,
-            dsaEncoding: "ieee-p1363"
-        },
-        Buffer.from(signature, "base64")
-    );
+    // TODO 3
+    throw new Error("Fonction à compléter");
 }
 
 module.exports = {

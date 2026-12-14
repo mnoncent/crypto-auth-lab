@@ -40,15 +40,11 @@ async function inscription() {
       throw new Error("Identifiant obligatoire");
     }
 
-    // Génération des clés dans le navigateur
-    const nouvellesCles = await crypto.subtle.generateKey(
-      {
-        name: "ECDSA",
-        namedCurve: "P-256",
-      },
-      false,
-      ["sign", "verify"],
-    );
+    // TODO - Exercice 3
+    // Générer une paire de clés ECDSA P-256.
+    // La clé privée ne doit pas être exportable.
+
+    const nouvellesCles = null;
 
     // Exportation de la clé publique
     const cleExportee = await crypto.subtle.exportKey(
@@ -92,15 +88,11 @@ async function connexion() {
 
     afficher("challenge", challenge);
 
-    // Signer le challenge
-    const signature = await crypto.subtle.sign(
-      {
-        name: "ECDSA",
-        hash: "SHA-256",
-      },
-      paireCles.privateKey,
-      new TextEncoder().encode(challenge),
-    );
+    // TODO - Exercice 3
+    // Signer le challenge avec la clé privée.
+    // Utiliser ECDSA et SHA-256.
+
+    const signature = null;
 
     const signatureBase64 = versBase64(signature);
 

@@ -1,64 +1,47 @@
-// Valeur initiales 
-// Pour calculer le module 
+// EXERCICE 1 : Fondements mathématiques de RSA
+
 const p = 3n;
 const q = 11n;
 const e = 3n;
 
-// Calcul du module 
-const n = p * q;
+// TODO 1 : Calculer le module n
+const n = 0n;
 
-// Calcul de l'indicatrice d'Euler
-const phi = (p-1n) * (q-1n)
+// TODO 2 : Calculer l'indicatrice d'Euler
+const phi = 0n;
 
-// Recherche de l'exposant prive
-let d = 1n;
+// TODO 3 : Trouver l'exposant privé d
+// Indice : (e * d) % phi === 1n
+let d = 0n;
 
-while ((e * d) % phi !== 1n) {
-    d++;
-}
+// TODO 4 : Construire les clés
+const clePublique = {};
+const clePrivee = {};
 
-// Cle publique et cle privee
-const clePublique = { e, n }
-const clePrivee = { d, n }
-
-//Generation d'une signature 
+// TODO 5 : Implémenter la signature
 function signer(message, clePrivee) {
-    return message ** clePrivee.d % clePrivee.n;
+    throw new Error("Fonction à compléter");
 }
 
-// Verification d'une signature 
+// TODO 6 : Implémenter la vérification
 function verifier(message, signature, clePublique) {
-    const resultat = 
-        signature ** clePublique.e % clePublique.n;
-
-    return resultat === message;
+    throw new Error("Fonction à compléter");
 }
 
-
-// Message original
+// Code fourni pour tester votre implémentation
 const message = 4n;
-
-// Signature du message
 const signature = signer(message, clePrivee);
 
-
-//Affichage des resultats
 console.log("Module :", n);
 console.log("Phi :", phi);
-console.log("Clé publique", clePublique);
+console.log("Clé publique :", clePublique);
 console.log("Clé privée :", clePrivee);
-
 console.log("Message :", message);
 console.log("Signature :", signature);
 
-// Verification du message original
 console.log(
     "Signature valide :",
     verifier(message, signature, clePublique)
 );
 
-// Vérification d'un message modifié
-console.log(
-    "Message modifié valide :",
-    verifier(5n, signature, clePublique)
-);
+// TODO 7 : Vérifier la signature avec un message modifié

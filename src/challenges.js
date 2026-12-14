@@ -2,45 +2,25 @@ const crypto = require("node:crypto");
 
 const challenges = new Map();
 
-const DUREE_VALIDITE = 60_000;
-
-function genererChallenge(
-    utilisateur,
-    duree = DUREE_VALIDITE
-) {
-    const challenge = crypto.randomBytes(32)
-        .toString("hex");
-
-    challenges.set(utilisateur, {
-        valeur: challenge,
-        expiration: Date.now() + duree
-    });
-
-    return challenge;
+/**
+ * Génère un challenge aléatoire de 32 octets,
+ * l'associe à un utilisateur et le retourne
+ * sous forme hexadécimale.
+ */
+function genererChallenge(utilisateur) {
+    // TODO - Exercice 3
+    throw new Error("Fonction à compléter");
 }
 
+/**
+ * Récupère le challenge associé à un utilisateur.
+ */
 function obtenirChallenge(utilisateur) {
-    const donnees = challenges.get(utilisateur);
-
-    if (!donnees) {
-        return null;
-    }
-
-    // Vérifier l'expiration
-    if (Date.now() >= donnees.expiration) {
-        challenges.delete(utilisateur);
-        return null;
-    }
-
-    return donnees.valeur;
-}
-
-function supprimerChallenge(utilisateur) {
-    challenges.delete(utilisateur);
+    // TODO - Exercice 3
+    throw new Error("Fonction à compléter");
 }
 
 module.exports = {
     genererChallenge,
-    obtenirChallenge,
-    supprimerChallenge
+    obtenirChallenge
 };

@@ -4,52 +4,50 @@ const {
 
 const {
     genererChallenge,
-    obtenirChallenge,
-    supprimerChallenge
+    obtenirChallenge
 } = require("./challenges");
 
 const utilisateurs = new Map();
 
+/**
+ * Enregistre un utilisateur et sa clé publique.
+ *
+ * Un identifiant déjà utilisé doit être refusé.
+ */
 function inscrire(utilisateur, clePublique) {
-    if (utilisateurs.has(utilisateur)) {
-        throw new Error("Utilisateur déjà inscrit");
-    }
-
-    utilisateurs.set(utilisateur, clePublique);
+    // TODO 1
+    throw new Error("Fonction à compléter");
 }
 
+/**
+ * Génère un challenge pour un utilisateur inscrit.
+ *
+ * Un utilisateur inconnu doit être refusé.
+ */
 function demanderChallenge(utilisateur) {
-    if (!utilisateurs.has(utilisateur)) {
-        throw new Error("Utilisateur inconnu");
-    }
-
-    return genererChallenge(utilisateur);
+    // TODO 2
+    throw new Error("Fonction à compléter");
 }
 
+/**
+ * Vérifie la preuve de possession de la clé privée.
+ *
+ * @returns {boolean}
+ */
 function authentifier(utilisateur, signature) {
-    const clePublique = utilisateurs.get(utilisateur);
-    const challenge = obtenirChallenge(utilisateur);
+    // TODO 3 :
+    // Récupérer la clé publique de l'utilisateur.
 
-    if (!clePublique || !challenge) {
-        return false;
-    }
+    // TODO 4 :
+    // Récupérer le challenge du serveur.
 
-    try {
-        const valide = verifier(
-            challenge,
-            signature,
-            clePublique
-        );
+    // TODO 5 :
+    // Vérifier que les données existent.
 
-        if (valide) {
-            supprimerChallenge(utilisateur);
-        }
+    // TODO 6 :
+    // Vérifier la signature numérique.
 
-        return valide;
-
-    } catch {
-        return false;
-    }
+    return false;
 }
 
 module.exports = {
