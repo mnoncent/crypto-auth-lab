@@ -4,7 +4,8 @@ const {
 
 const {
     genererChallenge,
-    obtenirChallenge
+    obtenirChallenge,
+    supprimerChallenge
 } = require("./challenges");
 
 const utilisateurs = new Map();
@@ -34,11 +35,18 @@ function authentifier(utilisateur, signature) {
     }
 
     try {
-        return verifier(
+        const valide = verifier(
             challenge,
             signature,
             clePublique
         );
+
+        if (valide) {
+            supprimerChallenge(utilisateur);
+        }
+
+        return valide;
+
     } catch {
         return false;
     }
